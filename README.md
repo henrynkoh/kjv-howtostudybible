@@ -1,36 +1,53 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# 성경 해석의 원칙 (Principles of Biblical Interpretation)
 
-## Getting Started
+A Next.js app that collects **all Bible verses** aligned with the sermon “성경 해석의 원칙,” from **KJV only**, and presents them in **tables by category** with:
 
-First, run the development server:
+- **KJV** text (sourced from the public-domain KJV at [aruljohn/Bible-kjv-1611](https://github.com/aruljohn/Bible-kjv-1611))
+- **흠정역 한글성경전서** (Korean) — to be filled from that edition only
+
+## Docs
+
+| Doc | Description |
+|-----|-------------|
+| **[Quick Start](docs/QUICKSTART.md)** | Get running in under 2 minutes |
+| **[Manual](docs/MANUAL.md)** | Full user manual — usage, adding Korean, build, troubleshooting |
+| **[Tutorial](docs/TUTORIAL.md)** | Step-by-step tutorial from install to adding your first verse |
+| **[Ads & copy](docs/ads/)** | Ready-to-use text for Facebook, Instagram, Threads, Blogger, Naver, Tistory, WordPress, Newsletter, Email |
+
+## Features
+
+- Verses grouped by **category** (fellowship, milk/principles, one blood/one flesh, Christ’s flesh and blood, kingdom inheritance, etc.)
+- **No redundancy**: each verse appears once under one category
+- **No omissions**: all verses referenced in the sermon are included
+- **Single source for English**: KJV only; no other English sources
+
+## Adding Korean (흠정역 한글성경전서)
+
+Edit `src/data/koreanVerses.ts`. Keys are `"Book chapter:verse"` (e.g. `"Genesis 6:1"`). Add or replace values with the exact text from **흠정역 한글성경전서** only.
+
+## Run
 
 ```bash
+npm install
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Open [http://localhost:3000](http://localhost:3000).
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+## Build
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+```bash
+npm run build
+npm start
+```
 
-## Learn More
+KJV text is fetched at build time from the public-domain repo and cached (revalidate 1 day).
 
-To learn more about Next.js, take a look at the following resources:
+## Landing page
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+The first page is a **landing page** with:
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
-
-## Deploy on Vercel
-
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+- **Left sidebar** (desktop): scrollable list of sections; click to jump to that section. Active section is highlighted.
+- **Main area**: hero, then all verse categories in colorful cards, then a **Features & Functions** section.
+- **Bottom right**: **View on GitHub** button — set `NEXT_PUBLIC_GITHUB_REPO_URL` in `.env` (see `.env.example`) to your repo URL so the button links there.
+- **Mobile**: dropdown at the top to jump to any section.
